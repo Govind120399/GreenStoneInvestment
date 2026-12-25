@@ -5,89 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SWP Calculator</title>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/icons.css">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/brand.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <script defer src="js/site.js"></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">
-                <a href="/">
-                    <img src="images/logo.png" alt="Website Logo" />
-                </a>
-            </div>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="mutual-funds">Mutual Funds</a></li>
-                <li><a href="/#contact">Plan Now</a></li>
-                <li><a href="calculator">Calculator</a></li>
-               
-            </ul>
-        </nav>
-    </header>
+  <header><a href="/" class="brand">
+    <img src="images/logo.png" alt="" class="brand-logo">
+    <span>GreenStone<small>Investment</small></span>
+</a>
+    <nav><a href="/">Home</a><a href="/mutual-funds">Mutual Funds</a><a href="/calculator">Calculators</a><a
+        href="/#about">About Us</a></nav><a class="btn" href="/#contact">Plan Now <i class="fas fa-arrow-right"
+        aria-hidden="true"></i></a>
+  </header>
 
     <main>
         <!-- SWP Calculator -->
-        <section class="calculator">
-            <h1>SWP Calculator</h1>
-            <div class="calculator-container">
-                <!-- Left Card: Inputs -->
-                <div class="input-card">
-                    <!-- Inputs -->
-                    <div class="input-section">
-                        <div class="input-group">
-                            <label>Initial Investment (₹):</label>
-                            <input type="number" id="initialInvestment" min="1000" max="10000000" value="100000">
-                            <input type="range" id="initialInvestmentSlider" min="1000" max="10000000" value="1000000">
-                        </div>
-                        <div class="input-group">
-                            <label>Monthly Withdrawal (₹):</label>
-                            <input type="number" id="monthlyWithdrawal" min="100" max="1000000" value="1000">
-                            <input type="range" id="monthlyWithdrawalSlider" min="100" max="1000000" value="25000">
-                        </div>
-                        <div class="input-group">
-                            <label>Expected Return Rate (p.a):</label>
-                            <input type="number" id="expectedReturn" min="1" max="30" value="10">
-                            <input type="range" id="expectedReturnSlider" min="1" max="30" value="8">
-                        </div>
-                        <div class="input-group">
-                            <label>Time Period (Years):</label>
-                            <input type="number" id="timePeriod" min="1" max="40" value="2">
-                            <input type="range" id="timePeriodSlider" min="1" max="40" value="10">
-                        </div>
-                    </div>
-
-                    <!-- Results -->
-                    <div class="results-section">
-                        <div class="result">
-                            <span>Total Withdrawn:</span>
-                            <span id="totalWithdrawn">₹0</span>
-                        </div>
-                        <div class="result">
-                            <span>Remaining Balance:</span>
-                            <span id="remainingBalance">₹0</span>
-                        </div>
-                        <div class="result">
-                            <span>Remaining Investment:</span>
-                            <span id="remainingInvestment">₹0</span>
-                        </div>
-                        <div class="result">
-                            <span>Total Interest Earned:</span>
-                            <span id="totalInterest">₹0</span>
-                        </div>
-                    </div>
-                    <!-- Invest Now Button -->
-                    <div class="invest-now-button">
-                        <a href="/#contact" class="cta-button primary">Invest Now <i class="fas fa-arrow-right"></i></a>
-                    </div>                       
-                </div>
-
-                <!-- Right Card: Bar Chart -->
-                <div class="chart-card">
-                    <canvas id="swpChart" width="400" height="200"></canvas>
-                </div>
-            </div>
-        </section>
+        <div id="app"></div>
     </main>
 
     <footer>
@@ -122,12 +58,13 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-bottom">
+        <div class="footer-bottom"><p>Mutual fund investments are subject to market risks. Read all scheme related documents carefully.</p>
             <p>&copy; 2023 GreenStone Investment. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="js/swp-scripts.js"></script>
+    
+    
+<div id="ring" aria-hidden="true"></div>
 </body>
 </html>

@@ -6,28 +6,21 @@
     <title>Mutual Funds Information | GreenStone Investment</title>
     <meta name="description" content="Explore various mutual fund options including equity, debt, and hybrid funds for your investment portfolio">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/icons.css">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/brand.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <script defer src="js/site.js"></script>
 </head>
 <body>
-    <header class="sticky-header">
-        <nav>
-            <div class="logo">
-                <a href="/">
-                    <img src="images/logo.png" alt="Website Logo" />
-                </a>
-            </div>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="mutual-funds" class="active">Mutual Funds</a></li>
-                <li><a href="/#contact">Plan Now</a></li>
-                <li><a href="calculator">Calculator</a></li>
-            </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </nav>
-    </header>
+  <header><a href="/" class="brand">
+    <img src="images/logo.png" alt="" class="brand-logo">
+    <span>GreenStone<small>Investment</small></span>
+</a>
+    <nav><a href="/">Home</a><a href="/mutual-funds">Mutual Funds</a><a href="/calculator">Calculators</a><a
+        href="/#about">About Us</a></nav><a class="btn" href="/#contact">Plan Now <i class="fas fa-arrow-right"
+        aria-hidden="true"></i></a>
+  </header>
 
     <main>
         <!-- Hero Section -->
@@ -83,7 +76,7 @@
                 
                 <div class="fund-cards">
                     <!-- Equity Funds -->
-                    <!-- <div class="fund-card">
+                    <div class="fund-card" id="equity">
                         <div class="fund-icon">
                             <i class="fas fa-chart-line"></i>
                         </div>
@@ -99,10 +92,9 @@
                                 <span class="detail-value">5+ years</span>
                             </div>
                         </div>
-                    </div> -->
-                    
+                    </div>
                     <!-- Debt Funds -->
-                    <div class="fund-card">
+                    <div class="fund-card" id="debt">
                         <div class="fund-icon">
                             <i class="fas fa-coins"></i>
                         </div>
@@ -124,7 +116,7 @@
                     </div>
                     
                     <!-- Hybrid Funds -->
-                    <div class="fund-card">
+                    <div class="fund-card" id="hybrid">
                         <div class="fund-icon">
                             <i class="fas fa-balance-scale"></i>
                         </div>
@@ -150,7 +142,7 @@
                         <div class="fund-icon">
                             <i class="fas fa-file-invoice-dollar"></i>
                         </div>
-                        <h3>Tax-Saving (ELSS)</h3>
+                        <h3 id="elss">Tax-Saving (ELSS)</h3>
                         <p>Equity-linked savings schemes with tax benefits under Section 80C and 3-year lock-in period.</p>
                         <div class="fund-details">
                             <div class="detail-item">
@@ -351,7 +343,7 @@
 <section class="performance-section">
     <div class="container">
         <h2 class="section-title">Fund Performance</h2>
-        <p class="section-subtitle">Historical returns of our top-performing funds</p>
+        <p class="section-subtitle">Historical figures from GreenStone’s original site. The reporting date is unavailable. Verify current figures with the fund provider. Past performance does not guarantee future returns.</p>
         
         <div class="performance-table">
             <table>
@@ -491,12 +483,13 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-bottom">
+        <div class="footer-bottom"><p>Mutual fund investments are subject to market risks. Read all scheme related documents carefully.</p>
             <p>&copy; 2023 GreenStone Investment. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="js/scripts.js"></script>
+    
     <script src="js/faq.js"></script>
+<div id="ring" aria-hidden="true"></div>
 </body>
 </html>

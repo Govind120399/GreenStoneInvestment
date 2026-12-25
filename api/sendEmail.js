@@ -1,144 +1,111 @@
-const nodemailer = require('nodemailer');
 
-module.exports = async (req, res) => {
+const { Resend } = require('resend');
 
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+const fields = [
+  'name',
+  'phone',
+  'email',
+  'investmentType',
+  'investmentAmount',
+  'investmentDuration',
+  'discussionDate',
+  'discussionTime'
+];
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
+module.exports = async function sendEmail(req, res) {
 
   if (req.method !== 'POST') {
     return res.status(405).json({
-      error: 'Method Not Allowed'
+      error: 'Please submit the consultation form.'
     });
   }
 
+  const data = req.body || {};
+
+  // Validate form fields
+  const invalid = fields.some(
+    key =>
+      typeof data[key] !== 'string' ||
+      !data[key].trim() ||
+      data[key].length > 180 ||
+      /[\r\n]/.test(data[key])
+  );
+
+  if (
+    invalid ||
+    !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email) ||
+    !/^[+\d ()-]{7,24}$/.test(data.phone) ||
+    !['sip', 'lump-sum'].includes(data.investmentType) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(data.discussionDate) ||
+    !/^([01]\d|2[0-3]):[0-5]\d$/.test(data.discussionTime)
+  ) {
+    return res.status(400).json({
+      error: 'Please check the contact details, date and time.'
+    });
+  }
+
+  // Check Resend API configuration
+  if (!process.env.RESEND_API_KEY) {
+    return res.status(503).json({
+      error: 'Email is unavailable. Please contact us by phone.'
+    });
+  }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
   try {
 
-    const {
-      name,
-      email,
-      phone,
-      investmentType,
-      investmentAmount,
-      investmentDuration,
-      discussionDate,
-      discussionTime
-    } = req.body || {};
+    const { data: emailData, error } = await resend.emails.send({
 
-    if (
-      !name ||
-      !email ||
-      !phone ||
-      !investmentType ||
-      !investmentAmount ||
-      !investmentDuration ||
-      !discussionDate ||
-      !discussionTime
-    ) {
-      return res.status(400).json({
-        error: 'Please fill out all required fields.'
+      from: process.env.EMAIL_FROM ||
+        'GreenStone Investment <onboarding@resend.dev>',
+
+      to: [
+        process.env.EMAIL_TO || 'gopalkkotecha@gmail.com'
+      ],
+
+      replyTo: data.email,
+
+      subject: 'GreenStone Investment - New Consultation Request',
+
+      text: `
+New Investment Consultation Request
+
+Full Name: ${data.name}
+Contact Number: ${data.phone}
+Email Address: ${data.email}
+Investment Type: ${data.investmentType}
+Investment Amount: ${data.investmentAmount}
+Investment Duration: ${data.investmentDuration}
+Preferred Discussion Date: ${data.discussionDate}
+Preferred Discussion Time: ${data.discussionTime}
+
+This request was submitted through the
+GreenStone Investment website.
+      `.trim()
+
+    });
+
+    if (error) {
+      console.error('Resend error:', error);
+
+      return res.status(502).json({
+        error: 'Delivery failed. Please try again later.'
       });
     }
 
-    /*
-     * Make sure the environment variables actually exist
-     * without exposing their values.
-     */
-    console.log('EMAIL CONFIG CHECK:', {
-      EMAIL_USER_EXISTS: Boolean(process.env.EMAIL_USER),
-      EMAIL_PASS_EXISTS: Boolean(process.env.EMAIL_PASS)
-    });
-
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-      throw new Error('EMAIL_USER or EMAIL_PASS environment variable is missing.');
-    }
-
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-
-      auth: {
-        user: process.env.EMAIL_USER,
-
-        // Gmail App Passwords are sometimes copied with spaces.
-        pass: process.env.EMAIL_PASS.replace(/\s/g, '')
-      }
-    });
-
-    /*
-     * Test Gmail authentication before attempting to send.
-     */
-    await transporter.verify();
-
-    console.log('Gmail SMTP authentication successful');
-
-    const formattedInvestmentType =
-      investmentType === 'sip'
-        ? 'SIP'
-        : 'Lump Sum';
-
-    const mailOptions = {
-
-      from: `"GreenStone Investment" <${process.env.EMAIL_USER}>`,
-
-      to: 'greenstoneinvestments1@gmail.com',
-
-      replyTo: email,
-
-      subject: `New Investment Inquiry from ${name}`,
-
-      text: `
-New Investment Inquiry
-
-Personal Details
--------------------------
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-
-Investment Details
--------------------------
-Investment Type: ${formattedInvestmentType}
-Investment Amount: ${investmentAmount}
-Investment Duration: ${investmentDuration}
-
-Preferred Discussion
--------------------------
-Date: ${discussionDate}
-Time: ${discussionTime}
-      `
-    };
-
-    const info = await transporter.sendMail(mailOptions);
-
-    console.log('Email sent successfully:', info.messageId);
-
     return res.status(200).json({
-      message: `Thank you, ${name}! Your request has been submitted successfully.`
+      success: true,
+      id: emailData.id
     });
 
   } catch (error) {
 
-    console.error('EMAIL ERROR:', {
-      message: error.message,
-      code: error.code,
-      command: error.command,
-      response: error.response,
-      responseCode: error.responseCode
+    console.error('Email delivery error:', error);
+
+    return res.status(502).json({
+      error: 'Delivery failed. Please call us or try again later.'
     });
 
-    /*
-     * TEMPORARY debugging response.
-     * Once fixed, replace this with a generic error message.
-     */
-    return res.status(500).json({
-      error: error.message,
-      code: error.code || null,
-      command: error.command || null,
-      response: error.response || null
-    });
   }
 };

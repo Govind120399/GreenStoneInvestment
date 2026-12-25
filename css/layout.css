@@ -1,0 +1,121 @@
+:root{
+ --primary-color:#166550;--primary-dark:#093e34;--secondary-color:#dbb470;
+ --dark-color:#103c32;--gray-color:#51635e;--light-color:#f9f7f1;
+ --box-shadow:0 10px 30px #062e280c
+}
+html{scroll-padding-top:120px}
+header{position:sticky;top:0;z-index:1000;border-bottom:1px solid #ffffff24}
+header nav{background:none;box-shadow:none;padding:0;margin:0;display:flex;flex-direction:row;width:auto}
+header .btn{border-radius:7px}
+.landscape .btn{margin-top:22px}
+.landscape .outline{border:1px solid #fff9;background:#062d2580;color:white}
+.landscape input{padding:0;height:8px;background:#729f90}
+.glass{box-shadow:0 20px 50px #07261c55}
+.glass #plot{margin:10px 0}
+.highlights h3{margin:0 0 6px}
+.highlights>div{padding:5px 2vw}
+.highlights>div+div{border-left:1px solid #d5c8ae}
+.features,.testimonials,.contact-section,main>.fund-categories{padding:70px 6%}
+.features,.testimonials,.fund-types{background:#fffefa}
+main>.fund-categories,.contact-section,.page-header{background:#f4f0e6}
+.section-title,.page-header h1,.contact-section .section-title{font:clamp(34px,3.5vw,54px)/1.1 Georgia;color:#0d392f;letter-spacing:-.03em;text-align:center;background:none;-webkit-text-fill-color:currentColor;margin:0 auto 18px}
+.section-subtitle,.section-intro,.why-us-content{max-width:830px;margin:0 auto 28px;text-align:center}
+.why-us-text p{color:#445951;line-height:1.75;text-align:center}
+.features-grid,.testimonial-slider,.category-tiles,.fund-cards,.calculator-grid,.journey{max-width:1160px;width:100%;margin:32px auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;overflow:visible}
+.feature-card,.testimonial-card,.calculator-card,.fund-card,.category,.contact-form{background:#fff;border:1px solid #e6dfcf;border-radius:18px;box-shadow:var(--box-shadow);min-width:0;padding:26px}
+.features-grid .feature-card:nth-child(n){grid-column:auto;grid-row:auto}
+.feature-card h3,.fund-card h3,.category h3,.calculator-card h2,.tile-content h3,.footer-container h3{font:25px Georgia;color:#103d34;margin:10px 0}
+.feature-icon,.calculator-icon,.fund-icon{background:#093e34;color:#efcf94;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;margin:0 auto 20px;font-size:24px}
+.feature-card:hover,.calculator-card:hover,.fund-card:hover{border-color:#b6985e;translate:0 -4px}
+.journey a{background:#093d34;color:#f3cf8c;font:22px Georgia;text-align:center}
+.journey a:hover{background:#175743}
+.video-container{position:relative;aspect-ratio:16/9;width:100%;max-width:850px;height:auto;padding:0;margin:40px auto 0;border-radius:18px;overflow:hidden;background:#092e28}
+.video-container iframe{position:absolute;inset:0;width:100%;height:100%}
+.tile-content h3,.page-hero h1{color:white}
+.tile-content{background:linear-gradient(transparent,#03291f 88%)}
+.testimonial-card{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:#faf8f2}
+.testimonial-content p{font:18px/1.55 Georgia;color:#254a40}
+.rating{color:#af812f}
+.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:920px;margin:auto;padding:34px}
+.form-group{display:flex;flex-direction:column;justify-content:end;margin:0;min-width:0}
+.contact-form label{color:#163e35;font-weight:500}
+.contact-form :is(input,select){min-width:0;width:100%;padding:12px;font:16px Arial;color:#153d33;background:#fcfbf7;border:1px solid #d9d7cd;border-radius:8px;cursor:auto}
+.form-submit,#form-message{text-align:center;grid-column:1/-1}
+.form-submit button,.calculator-card .btn,.page-hero .cta-button{background:#0a4538;color:white;border-radius:8px}
+#form-message{margin-top:16px}
+.page-header{padding:42px 16px;margin:0;animation:none}
+.calculator-grid{width:90%}
+.calculator-card{display:flex;flex-direction:column;align-items:center;animation:none}
+.calculator-card .btn{margin-top:auto}
+.calculator-card p{padding-bottom:22px}
+.performance-table{max-width:100%;overflow:auto}
+.faq-question{display:flex;width:100%;justify-content:space-between;text-align:left;background:white}
+.faq-answer.open{display:block;max-height:none;padding:20px}
+.desk input[type=range]{height:8px;padding:0}
+.desk .row label,.desk label.row{font-weight:500}
+#app .wrap{padding-inline:20px}
+#app button{font:600 13px Arial}
+#app .bars button{padding:0}
+#app .bars button:hover{transform:none}
+#ring{pointer-events:none;z-index:1200}
+footer{background:#062e28;color:#f9f8ed}
+.footer-container h3,.footer-logo span,.footer-contact i{color:#ebca8c}
+.footer-contact,.footer-about{min-width:0}
+footer .hero-slogan{color:white}
+@media(prefers-reduced-motion:no-preference){
+ .reveal{animation:rise .55s var(--delay,0s) backwards}
+ :is(.card,.feature-card,.calculator-card,.fund-card,.glass):hover{box-shadow:0 14px 34px #0c40331a,inset 0 0 36px #dfc58b22}
+ header:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;transform-origin:left;background:#e7c37b;animation:progress linear both;animation-timeline:scroll(root)}
+}
+@keyframes progress{from{scale:0 1}to{scale:1 1}}
+@media(max-width:950px){
+ .features-grid,.testimonial-slider,.category-tiles,.fund-cards,.calculator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .highlights>div+div{border:0}
+}
+@media(max-width:850px){
+ header{padding:12px 4%}
+ header nav{width:100%;justify-content:space-between;gap:4px}
+ .landscape{background-position:72% center;background-image:linear-gradient(#042e2570,#02261ff5),url(../images/valley.jpg)}
+ .highlights{align-items:start}
+ .journey,.contact-form{grid-template-columns:minmax(0,1fr)}
+ .contact-form{padding:22px}
+ .footer-container{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .features-grid,.testimonial-slider,.category-tiles,.fund-cards,.calculator-grid{grid-template-columns:minmax(0,1fr)}
+ .features,.testimonials,.contact-section,main>.fund-categories{padding:46px 5%}
+ .contact-section .container{padding:0}
+ .highlights{gap:16px}
+ .highlights h3{font-size:21px}
+ .landscape .btn{padding:12px 10px;font-size:12px}
+ .glass{padding:18px}
+ #app .wrap{padding:22px 12px}
+ .desk .row{gap:6px}
+ #app .desk .row h3{font-size:20px}
+ .desk input[type=number]{width:103px}
+}
+header nav [aria-current]{color:#ebca8c;text-decoration:underline;text-underline-offset:8px}
+header .btn i{rotate:-45deg;margin-left:6px}
+.footer-container{width:88%;max-width:1160px;margin:0 auto 42px}
+.footer-bottom{padding:20px 6%}
+.footer-bottom p{margin:6px 0}
+footer .hero-slogan{margin:0;text-align:left}
+.video-container{background:linear-gradient(0deg,#022920ba,#02292066),url(../images/hero-bg.jpg) center/cover;display:grid;place-items:center}
+.video-container [hidden]{display:none}
+.play{padding:16px 24px;font-size:16px;color:#0e402e;background:#f4d9a1}
+.play i{margin-right:12px}
+.watch{text-align:center;margin-top:15px}
+.category-tile:before{background:linear-gradient(180deg,#01241d22,#02251ded 80%)}
+.tile-content{background:none}
+#ring{opacity:0;transition:translate .09s,scale .2s,opacity .25s}
+#ring.hovering{scale:1.5;background:#d9a95926}
+:focus-visible{outline:3px solid #c39140;outline-offset:3px}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(.glass,.card,.feature-card,.fund-card,.calculator-card){position:relative;isolation:isolate}
+ :is(.glass,.card,.feature-card,.fund-card,.calculator-card):hover:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(180px circle at var(--mx) var(--my),#ffd58835,transparent);border-radius:inherit}
+}
+@media(max-width:850px){
+ .landscape{background-image:linear-gradient(#042e259c,#02261ff5),url(../images/valley.jpg)}
+ .desk:has(input[type=range]:active) .total{position:fixed;inset:100px 0 auto;z-index:100;padding:10px;border-radius:0;text-align:center;font-size:0}
+ .desk:has(input[type=range]:active) .total b{font-size:22px;margin:0}
+}

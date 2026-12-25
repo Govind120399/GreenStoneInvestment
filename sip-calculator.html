@@ -5,96 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIP Calculator</title>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/icons.css">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/brand.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <script defer src="js/site.js"></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">
-                <a href="/">
-                    <img src="images/logo.png" alt="Website Logo" />
-                  </a>
-            </div>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="mutual-funds">Mutual Funds</a></li>
-                <li><a href="/#contact">Plan Now</a></li>
-                <li><a href="calculator">Calculator</a></li>
-               
-                <!-- <li><a href="sip-calculator">SIP Calculator</a></li>
-                <li><a href="lumpsum-calculator">Lump-Sum Calculator</a></li> -->
-            </ul>
-        </nav>
-    </header>
+  <header><a href="/" class="brand">
+    <img src="images/logo.png" alt="" class="brand-logo">
+    <span>GreenStone<small>Investment</small></span>
+</a>
+    <nav><a href="/">Home</a><a href="/mutual-funds">Mutual Funds</a><a href="/calculator">Calculators</a><a
+        href="/#about">About Us</a></nav><a class="btn" href="/#contact">Plan Now <i class="fas fa-arrow-right"
+        aria-hidden="true"></i></a>
+  </header>
 
     <main>
         <!-- SIP Calculator -->
-        <section class="calculator">
-            <h1>SIP Calculator</h1>
-            <div class="calculator-container">
-                <!-- Left Card: Inputs -->
-                <div class="input-card">
-                    <!-- Inputs -->
-                    <div class="input-section">
-                        <div class="input-group">
-                            <label>Monthly Investment (₹):</label>
-                            <input type="number" id="monthlyInvestment" min="100" max="1000000" value="25000">
-                            <input type="range" id="monthlyInvestmentSlider" min="100" max="1000000" value="25000">
-                        </div>
-                        <div class="input-group">
-                            <label>Expected Return Rate (p.a):</label>
-                            <input type="number" id="expectedReturn" min="1" max="30" value="12">
-                            <input type="range" id="expectedReturnSlider" min="1" max="30" value="12">
-                        </div>
-                        <div class="input-group">
-                            <label>Time Period (Years):</label>
-                            <input type="number" id="timePeriod" min="1" max="40" value="10">
-                            <input type="range" id="timePeriodSlider" min="1" max="40" value="10">
-                        </div>
-                    </div>
-
-                    <!-- Results -->
-                    <div class="results-section">
-                        <div class="result">
-                            <span>Invested Amount:</span>
-                            <span id="investedAmount">₹30,00,000</span>
-                        </div>
-                        <div class="result">
-                            <span>Est. Returns:</span>
-                            <span id="estimatedReturns">₹26,00,897</span>
-                        </div>
-                        <div class="result">
-                            <span>Total Value:</span>
-                            <span id="totalValue">₹56,00,897</span>
-                            
-                        </div>
-                    </div>
-                    <!-- Invest Now Button -->
-                    <div class="invest-now-button">
-                        <a href="/#contact" class="cta-button primary">Invest Now <i class="fas fa-arrow-right"></i></a>
-                    </div>   
-                </div>
-
-                <!-- Right Card: Pie Chart -->
-                <div class="chart-card">
-                    <div class="pie-chart">
-                        <svg width="200" height="200" viewBox="-100 -100 200 200">
-                            <!-- Background Circle (Grey) -->
-                            <circle cx="0" cy="0" r="90" fill="transparent" stroke="#E0E0E0" stroke-width="20"></circle>
-                            <!-- Invested Amount (Green) -->
-                            <circle cx="0" cy="0" r="90" fill="transparent" stroke="#A8A8A8" stroke-width="20" stroke-dasharray="0 282.74"></circle>
-                            <!-- Est. Returns (Dark Green) -->
-                            <circle cx="0" cy="0" r="90" fill="transparent" stroke="#1E8E3E" stroke-width="20" stroke-dasharray="0 282.74"></circle>
-                        </svg>
-                        <div class="chart-labels">
-                            <div><span class="chip grey"></span> Invested Amount</div>
-                            <div><span class="chip dark-green"></span> Est. Returns</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div id="app"></div>
     </main>
 
     <footer>
@@ -130,11 +59,12 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-bottom">
+        <div class="footer-bottom"><p>Mutual fund investments are subject to market risks. Read all scheme related documents carefully.</p>
             <p>&copy; 2023 GreenStone Investment. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="js/scripts.js"></script>
+    
+<div id="ring" aria-hidden="true"></div>
 </body>
 </html>
